@@ -3,8 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#eaf1f7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#09192d" media="(prefers-color-scheme: dark)">
     <title>Sign in</title>
     <style>
         *,
@@ -16,52 +19,71 @@
         }
 
         :root {
-            --bg: #f5f5f4;
+            --bg: #eaf1f7;
             --card: #fff;
-            --border: #e5e5e3;
-            --text: #1a1a18;
-            --muted: #6b6b67;
-            --accent: #1a1a18;
+            --border: #d6e1eb;
+            --text: #1b2a40;
+            --muted: #5b6b80;
+            --brand: #36a9e0;
+            --accent: #0b74b4;
+            --accent-hover: #09649b;
             --accent-fg: #fff;
-            --info: #185fa5;
+            --input-bg: #fff;
+            --input-border: #c3d1de;
+            --ring: rgba(54, 169, 224, .35);
+            --danger-bg: #fdecef;
+            --danger-border: #f5c2cc;
+            --danger: #a0192f;
+            --success-bg: #e8f6ee;
+            --success-border: #b6e2c7;
             --success: #0f7a3c;
-            --radius: 10px;
-            --input-bg: #fafaf9;
+            --shadow: 0 1px 3px rgba(9, 25, 45, .08), 0 8px 24px rgba(9, 25, 45, .06);
+            --radius: 14px;
         }
 
         @media(prefers-color-scheme:dark) {
             :root {
-                --bg: #18181b;
-                --card: #1f1f23;
-                --border: #2e2e33;
-                --text: #f4f4f2;
-                --muted: #9b9b95;
-                --accent: #f4f4f2;
-                --accent-fg: #18181b;
-                --info: #5faee3;
-                --success: #58c98a;
-                --input-bg: #2a2a2e;
+                --bg: #09192d;
+                --card: #0f2440;
+                --border: #1d3a5e;
+                --text: #e8eff7;
+                --muted: #97abc4;
+                --accent: #36a9e0;
+                --accent-hover: #5bbbe8;
+                --accent-fg: #09192d;
+                --input-bg: #0a1c33;
+                --input-border: #2a4a72;
+                --ring: rgba(54, 169, 224, .45);
+                --danger-bg: rgba(219, 45, 84, .12);
+                --danger-border: rgba(219, 45, 84, .4);
+                --danger: #f4a1b2;
+                --success-bg: rgba(88, 201, 138, .12);
+                --success-border: rgba(88, 201, 138, .4);
+                --success: #7ad6a2;
+                --shadow: 0 1px 3px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
             }
         }
 
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 1rem;
-        }
-
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 0.5rem 2.25rem 2rem;
-            width: 100%;
-            max-width: 384px;
+            padding: 2rem 1rem;
+            padding-left: max(1rem, env(safe-area-inset-left));
+            padding-right: max(1rem, env(safe-area-inset-right));
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
         }
 
         .logo-wrap {
@@ -69,16 +91,14 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            min-height: 72px;
-            margin: 0.25rem auto 0.5rem;
+            min-height: 88px;
+            margin-bottom: 1.5rem;
         }
 
         .logo-wrap svg.default-logo {
             display: block;
-            width: calc(100% + 1rem);
+            width: 140px;
             height: auto;
-            margin: -0.25rem auto 0.1rem;
-            max-width: 320px;
         }
 
         .logo-wrap[data-loading] .default-logo {
@@ -94,150 +114,151 @@
             object-fit: contain;
         }
 
-        .default-logo .wordmark {
-            fill: var(--text)
+        .default-logo path {
+            fill: var(--brand)
         }
 
-        .default-logo .symbol {
-            fill: #db2d54
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem 1.75rem;
+            width: 100%;
+            max-width: 400px;
         }
 
         h1 {
-            font-size: 1.125rem;
-            font-weight: 600;
+            font-size: 1.375rem;
+            font-weight: 700;
             letter-spacing: -.015em;
-            margin-bottom: .25rem
+            line-height: 1.25;
+            margin-bottom: .375rem
         }
 
         .sub {
-            font-size: .8125rem;
+            font-size: .9375rem;
             color: var(--muted);
-            margin-bottom: 1.75rem
+            margin-bottom: 1.5rem
         }
 
         .alert {
             display: flex;
             align-items: flex-start;
             gap: .625rem;
-            padding: .625rem .75rem;
-            background: color-mix(in srgb, #db2d54 10%, transparent);
-            border: 1px solid color-mix(in srgb, #db2d54 30%, transparent);
-            border-radius: 8px;
-            font-size: .8125rem;
-            color: #a0192f;
-            margin-bottom: .875rem;
+            padding: .75rem .875rem;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            border-radius: 10px;
+            font-size: .875rem;
+            color: var(--danger);
+            margin-bottom: 1rem;
         }
 
         .alert.success {
-            background: color-mix(in srgb, #0f7a3c 10%, transparent);
-            border-color: color-mix(in srgb, #0f7a3c 30%, transparent);
-            color: #0f7a3c;
-        }
-
-        @media(prefers-color-scheme:dark) {
-            .alert {
-                color: #f4839a
-            }
-
-            .alert.success {
-                color: #58c98a;
-            }
+            background: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success);
         }
 
         .alert svg {
             flex-shrink: 0;
-            margin-top: 1px
+            margin-top: 2px
         }
 
         .fields {
             display: flex;
             flex-direction: column;
-            gap: .875rem
+            gap: 1rem
         }
 
         .field label {
-            font-size: .75rem;
-            font-weight: 500;
-            color: var(--muted);
-            letter-spacing: .03em;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: .3125rem;
+            display: block;
+            font-size: .875rem;
+            font-weight: 600;
+            margin-bottom: .375rem;
         }
 
         input[type=text],
         input[type=password],
         input[type=email] {
+            display: block;
             width: 100%;
-            padding: .5625rem .75rem;
-            font-size: .9375rem;
+            min-height: 48px;
+            padding: .75rem 1rem;
+            /* 16px keeps iOS Safari from zooming in on focus */
+            font-size: 1rem;
             font-family: inherit;
             background: var(--input-bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
             color: var(--text);
             outline: none;
-            transition: border-color .15s;
+            transition: border-color .15s, box-shadow .15s;
             -webkit-appearance: none;
+            appearance: none;
         }
 
         input[type=text]:focus,
         input[type=password]:focus,
         input[type=email]:focus {
-            border-color: color-mix(in srgb, var(--info) 60%, transparent);
-            box-shadow: 0 0 0 3px color-mix(in srgb, var(--info) 12%, transparent);
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px var(--ring);
         }
 
-        input[type=text]::placeholder,
-        input[type=password]::placeholder,
-        input[type=email]::placeholder {
+        input::placeholder {
             color: var(--muted);
-            opacity: .7
+            opacity: .65
         }
 
         #otp {
-            letter-spacing: .2em;
-            font-size: 1.0625rem;
+            letter-spacing: .3em;
+            font-size: 1.375rem;
             text-align: center;
             font-variant-numeric: tabular-nums
         }
 
         #device-code {
             letter-spacing: .15em;
-            font-size: 1.0625rem;
+            font-size: 1.125rem;
             text-align: center;
             text-transform: uppercase;
             font-variant-numeric: tabular-nums;
         }
 
         .btn {
+            display: block;
             width: 100%;
-            margin-top: .375rem;
-            padding: .625rem 0;
-            font-size: .9375rem;
-            font-weight: 500;
+            min-height: 48px;
+            margin-top: .5rem;
+            padding: .75rem 1rem;
+            font-size: 1rem;
+            font-weight: 600;
             font-family: inherit;
             background: var(--accent);
             color: var(--accent-fg);
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
-            letter-spacing: -.01em;
-            transition: opacity .15s;
+            transition: background-color .15s, transform .05s;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .btn:hover {
-            opacity: .88
+            background: var(--accent-hover)
+        }
+
+        .btn:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--ring)
         }
 
         .btn:active {
-            opacity: .75;
             transform: scale(.99)
         }
 
         .btn[disabled] {
-            opacity: .55;
+            opacity: .6;
             cursor: not-allowed;
             transform: none;
         }
@@ -245,25 +266,44 @@
         [hidden] {
             display: none !important;
         }
+
+        @media(max-width:480px) {
+            body {
+                justify-content: flex-start;
+                padding-top: 2.5rem
+            }
+
+            .logo-wrap {
+                min-height: 72px;
+                margin-bottom: 1.25rem
+            }
+
+            .logo-wrap svg.default-logo {
+                width: 112px
+            }
+
+            .card {
+                padding: 1.5rem 1.25rem
+            }
+        }
     </style>
 </head>
 
 <body>
-    <div class="card">
-        <div class="logo-wrap" id="logo-wrap" data-loading>
-            <svg class="default-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680.5 252.1" aria-label="Logo">
-                <path class="wordmark"
-                    d="M227.8 143.6c.3 4.2 2.1 7.6 5.1 10.1 3.1 2.5 7.1 3.8 12.1 3.8 4.3 0 7.9-.9 10.5-2.8 2.7-1.9 4-4.5 4-7.8 0-2.4-.7-4.3-2.2-5.7-1.5-1.4-3.4-2.5-6-3.2-2.5-.7-6-1.5-10.6-2.3-4.6-.8-8.6-1.9-11.9-3.2-3.3-1.3-6-3.3-8.1-6.1-2.1-2.7-3.1-6.3-3.1-10.7 0-4.1 1.1-7.7 3.2-10.9s5.1-5.7 9-7.4c3.8-1.8 8.2-2.6 13.2-2.6 5.1 0 9.6 1 13.7 2.9 4 1.9 7.2 4.5 9.5 7.8s3.6 7.1 3.8 11.4h-11.5c-.4-3.7-2-6.6-4.8-8.9-2.8-2.2-6.3-3.4-10.6-3.4-4.1 0-7.5.9-9.9 2.7-2.5 1.8-3.7 4.3-3.7 7.6 0 2.3.7 4.1 2.2 5.5 1.5 1.4 3.4 2.4 5.9 3.1 2.4.7 5.9 1.4 10.5 2.2 4.6.8 8.6 1.9 11.9 3.3 3.3 1.4 6 3.4 8.2 6 2.1 2.6 3.2 6.1 3.2 10.5 0 4.2-1.1 8-3.4 11.3-2.2 3.3-5.4 5.9-9.4 7.8-4 1.9-8.6 2.8-13.7 2.8-5.6 0-10.6-1-14.9-3.1-4.3-2-7.6-4.9-10-8.5-2.4-3.6-3.7-7.8-3.7-12.5l11.5.3zM278.5 102.1l11-2.1v14.6h12.6v9.7h-12.6v27.2c0 2 .4 3.5 1.2 4.3.8.9 2.2 1.3 4.2 1.3h8.4v9.7h-10.6c-5 0-8.6-1.2-10.8-3.5-2.2-2.3-3.4-5.9-3.4-10.7v-50.5zM356.8 114.6v52.2h-9.7l-1.2-7.9c-1.8 2.6-4.2 4.7-7 6.2-2.9 1.6-6.2 2.3-10 2.3-4.8 0-9-1.1-12.7-3.2-3.7-2.1-6.7-5.2-8.8-9.3-2.1-4-3.2-8.8-3.2-14.2 0-5.3 1.1-10 3.2-14s5.1-7.2 8.8-9.4c3.7-2.2 7.9-3.3 12.6-3.3 3.9 0 7.2.7 10.1 2.2 2.9 1.5 5.2 3.5 6.9 6.1l1.3-7.6h9.7zm-15.1 38.7c2.8-3.2 4.2-7.3 4.2-12.4 0-5.2-1.4-9.4-4.2-12.6-2.8-3.3-6.5-4.9-11-4.9-4.6 0-8.2 1.6-11 4.8-2.8 3.2-4.2 7.4-4.2 12.5 0 5.2 1.4 9.4 4.2 12.6 2.8 3.2 6.5 4.8 11 4.8s8.2-1.6 11-4.8zM365.5 97.5l11-2.1v71.3h-11V97.5zM380.3 114.6h11.6l11.9 39.9 11.9-39.9h10.1l11.4 39.9 12.3-39.9h11.2l-17.3 52.2h-11.8l-11-35.5-11.4 35.5-11.9.1-17-52.3zM513.7 114.6v52.2H504l-1.2-7.9c-1.8 2.6-4.2 4.7-7 6.2-2.9 1.6-6.2 2.3-10 2.3-4.8 0-9-1.1-12.7-3.2-3.7-2.1-6.7-5.2-8.8-9.3-2.1-4-3.2-8.8-3.2-14.2 0-5.3 1.1-10 3.2-14s5.1-7.2 8.8-9.4c3.7-2.2 7.9-3.3 12.6-3.3 3.9 0 7.2.7 10.1 2.2 2.9 1.5 5.2 3.5 6.9 6.1l1.3-7.6h9.7zm-15.1 38.7c2.8-3.2 4.2-7.3 4.2-12.4 0-5.2-1.4-9.4-4.2-12.6-2.8-3.3-6.5-4.9-11-4.9-4.6 0-8.2 1.6-11 4.8-2.8 3.2-4.2 7.4-4.2 12.5 0 5.2 1.4 9.4 4.2 12.6 2.8 3.2 6.5 4.8 11 4.8 4.6 0 8.2-1.6 11-4.8zM551.3 114.6v10.3h-4.9c-4.6 0-7.8 1.5-9.9 4.4-2 3-3.1 6.7-3.1 11.3v26.2h-11v-52.2h9.8l1.2 7.8c1.5-2.4 3.4-4.4 5.8-5.8 2.4-1.4 5.6-2.1 9.6-2.1h2.5zM556.3 102.1l11-2.1v14.6h12.6v9.7h-12.6v27.2c0 2 .4 3.5 1.2 4.3.8.9 2.2 1.3 4.2 1.3h8.4v9.7h-10.6c-5 0-8.6-1.2-10.8-3.5s-3.4-5.9-3.4-10.7v-50.5z" />
-                <path class="symbol"
-                    d="M149.1 84.7h-4.8l-44.8 25.9v8.3l44.8 25.9h4.8l44.8-25.9v-8.3l-44.8-25.9zm32.9 30h-35.3V94.4l35.3 20.3zm-35.3 20.4-35.3-20.4 27-15.6v20.2l6.3 3.6h22.9l-20.9 12.2zM99.5 129.9v11l44.8 25.9h4.8l44.8-25.9v-11l-47.2 27.3zM187.3 166.8l6.6-3.8v-11l-25.7 14.8zM99.5 163l6.6 3.8h19.1L99.5 152z" />
-            </svg>
-        </div>
-        <h1 id="title">Sign in</h1>
-        <p class="sub" id="subtitle">Enter your credentials to continue</p>
+    <div class="logo-wrap" id="logo-wrap" data-loading>
+        <svg class="default-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257.57 142.38" aria-label="Logo">
+            <path
+                d="M216.62,60.48a41,41,0,0,0-40.94-40.94c-1.23,0-2.43.06-3.63.16a57.35,57.35,0,0,0-86.54,0c-1.2-.1-2.41-.16-3.62-.16a40.94,40.94,0,0,0-41,40.94,40.95,40.95,0,0,0,0,81.9H216.62a40.95,40.95,0,0,0,0-81.9Zm-96-32H137v41H120.6Zm8.17,97.6a49.13,49.13,0,0,1-30.05-88l9.56,13.31A32.71,32.71,0,0,0,97.12,68.57,32.31,32.31,0,0,0,96,77a32.75,32.75,0,0,0,65.5,0,32.29,32.29,0,0,0-1.08-8.4,32.74,32.74,0,0,0-11.17-17.15l9.57-13.31a49.13,49.13,0,0,1-30.07,88Z" />
+        </svg>
+    </div>
+
+    <main class="card">
+        <h1 id="title" data-i18n="signIn">Sign in</h1>
+        <p class="sub" id="subtitle" data-i18n="signInSub">Enter your credentials to continue.</p>
 
         <div class="alert" id="alert" hidden aria-live="polite">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
                 <line x1="12" y1="8" x2="12" y2="12" />
                 <line x1="12" y1="16" x2="12.01" y2="16" />
@@ -273,28 +313,28 @@
 
         <form class="fields" id="login-form" novalidate>
             <div class="field" id="field-username">
-                <label for="username">Username</label>
-                <input id="username" name="username" type="text" placeholder="you@example.com" autocomplete="username"
-                    autocapitalize="none" autocorrect="off" spellcheck="false" required>
+                <label for="username" data-i18n="username">Email address</label>
+                <input id="username" name="username" type="text" inputmode="email" placeholder="you@example.com"
+                    data-i18n-ph="usernamePh" autocomplete="username" autocapitalize="none" autocorrect="off"
+                    spellcheck="false" required>
             </div>
             <div class="field" id="field-password">
-                <label for="password">Password</label>
-                <input id="password" name="password" type="password" placeholder="••••••••"
-                    autocomplete="current-password" required>
+                <label for="password" data-i18n="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
             </div>
             <div class="field" id="field-device-code" hidden>
-                <label for="device-code">Device code</label>
+                <label for="device-code" data-i18n="deviceCode">Device code</label>
                 <input id="device-code" name="device-code" type="text" placeholder="XXXX-XXXX" autocomplete="off"
-                    autocapitalize="characters" spellcheck="false">
+                    autocapitalize="characters" autocorrect="off" spellcheck="false">
             </div>
             <div class="field" id="field-otp" hidden>
-                <label for="otp">One-time code</label>
+                <label for="otp" data-i18n="otp">One-time code</label>
                 <input id="otp" name="otp" type="text" placeholder="000000" maxlength="6" inputmode="numeric"
                     pattern="\d{6}" autocomplete="one-time-code">
             </div>
-            <button type="submit" class="btn" id="submit-btn">Sign in</button>
+            <button type="submit" class="btn" id="submit-btn" data-i18n="signIn">Sign in</button>
         </form>
-    </div>
+    </main>
 
     <script>
         (function () {
@@ -309,6 +349,147 @@
 
             function show(el) { if (el) el.hidden = false; }
             function hide(el) { if (el) el.hidden = true; }
+
+            var url = new URL(window.location.href);
+            var params = url.searchParams;
+            var isDevice = /\/device(\/|$)/.test(url.pathname);
+
+            var STRINGS = {
+                pl: {
+                    signIn: 'Zaloguj się',
+                    signInSub: 'Podaj dane logowania do poczty.',
+                    username: 'Adres e-mail',
+                    usernamePh: 'jan@twoja-domena.pl',
+                    password: 'Hasło',
+                    deviceCode: 'Kod urządzenia',
+                    otp: 'Kod jednorazowy',
+                    verify: 'Potwierdź',
+                    appTitle: 'Logowanie przez aplikację',
+                    appSub: 'Tę stronę otwiera automatycznie Twój program do poczty, kalendarza lub kontaktów, żeby uzyskać dostęp do konta.',
+                    appError: 'Tej strony nie da się użyć bezpośrednio. Zacznij logowanie w swojej aplikacji. (Brak wymaganego parametru "redirect_uri".)',
+                    deviceTitle: 'Autoryzacja urządzenia',
+                    deviceSub: 'Zaloguj się, żeby zatwierdzić to urządzenie.',
+                    deviceDoneTitle: 'Urządzenie autoryzowane',
+                    deviceDoneSub: 'Urządzenie zostało autoryzowane. Możesz zamknąć to okno.',
+                    deviceVerified: 'Urządzenie zweryfikowane.',
+                    mfaTitle: 'Weryfikacja dwuetapowa',
+                    mfaSub: 'Wpisz 6-cyfrowy kod z aplikacji uwierzytelniającej.',
+                    serverError: 'Chwilowy błąd serwera. Jeśli problem się powtarza, skontaktuj się z administratorem.',
+                    badCredentials: 'Nieprawidłowy login lub hasło. Spróbuj ponownie.',
+                    needOtp: 'Wpisz kod jednorazowy.',
+                    sessionExpired: 'Sesja wygasła. Zaloguj się ponownie.',
+                    needCredentials: 'Wpisz adres e-mail i hasło.',
+                    needDeviceCode: 'Wpisz kod urządzenia.'
+                },
+                en: {
+                    signIn: 'Sign in',
+                    signInSub: 'Enter your credentials to continue.',
+                    username: 'Email address',
+                    usernamePh: 'you@example.com',
+                    password: 'Password',
+                    deviceCode: 'Device code',
+                    otp: 'One-time code',
+                    verify: 'Verify',
+                    appTitle: 'Sign in with an app',
+                    appSub: 'This page is opened automatically by your mail, calendar or contacts app to authorize access to your account.',
+                    appError: 'This sign-in page cannot be used directly. Please start the sign-in from your app instead. (The required "redirect_uri" parameter is missing.)',
+                    deviceTitle: 'Authorize device',
+                    deviceSub: 'Sign in to approve this device.',
+                    deviceDoneTitle: 'Device authorized',
+                    deviceDoneSub: 'You have successfully authorized this device. You may now close this window.',
+                    deviceVerified: 'Device verified.',
+                    mfaTitle: 'Two-factor authentication',
+                    mfaSub: 'Enter the 6-digit code from your authenticator app.',
+                    serverError: 'Temporary server failure. If the problem persists, contact your administrator.',
+                    badCredentials: 'Invalid username or password. Please try again.',
+                    needOtp: 'Please enter your one-time code.',
+                    sessionExpired: 'Session expired. Please sign in again.',
+                    needCredentials: 'Please enter your username and password.',
+                    needDeviceCode: 'Please enter the device code.'
+                },
+                de: {
+                    signIn: 'Anmelden',
+                    signInSub: 'Melden Sie sich mit Ihren Zugangsdaten an.',
+                    username: 'E-Mail-Adresse',
+                    usernamePh: 'name@ihre-domain.de',
+                    password: 'Passwort',
+                    deviceCode: 'Gerätecode',
+                    otp: 'Einmalcode',
+                    verify: 'Bestätigen',
+                    appTitle: 'Anmeldung über eine App',
+                    appSub: 'Diese Seite wird automatisch von Ihrer E-Mail-, Kalender- oder Kontakte-App geöffnet, um den Zugriff auf Ihr Konto zu erlauben.',
+                    appError: 'Diese Anmeldeseite kann nicht direkt verwendet werden. Bitte starten Sie die Anmeldung in Ihrer App. (Der erforderliche Parameter "redirect_uri" fehlt.)',
+                    deviceTitle: 'Gerät autorisieren',
+                    deviceSub: 'Melden Sie sich an, um dieses Gerät zu bestätigen.',
+                    deviceDoneTitle: 'Gerät autorisiert',
+                    deviceDoneSub: 'Das Gerät wurde erfolgreich autorisiert. Sie können dieses Fenster jetzt schließen.',
+                    deviceVerified: 'Gerät bestätigt.',
+                    mfaTitle: 'Zwei-Faktor-Authentifizierung',
+                    mfaSub: 'Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.',
+                    serverError: 'Vorübergehender Serverfehler. Wenn das Problem weiterhin besteht, wenden Sie sich an Ihren Administrator.',
+                    badCredentials: 'Benutzername oder Passwort ist falsch. Bitte versuchen Sie es erneut.',
+                    needOtp: 'Bitte geben Sie Ihren Einmalcode ein.',
+                    sessionExpired: 'Die Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.',
+                    needCredentials: 'Bitte geben Sie E-Mail-Adresse und Passwort ein.',
+                    needDeviceCode: 'Bitte geben Sie den Gerätecode ein.'
+                },
+                uk: {
+                    signIn: 'Увійти',
+                    signInSub: 'Введіть дані для входу в пошту.',
+                    username: 'Електронна адреса',
+                    usernamePh: 'you@example.com',
+                    password: 'Пароль',
+                    deviceCode: 'Код пристрою',
+                    otp: 'Одноразовий код',
+                    verify: 'Підтвердити',
+                    appTitle: 'Вхід через застосунок',
+                    appSub: 'Цю сторінку автоматично відкриває ваш застосунок пошти, календаря чи контактів, щоб отримати доступ до облікового запису.',
+                    appError: 'Цю сторінку входу не можна використовувати напряму. Почніть вхід у своєму застосунку. (Бракує обов\'язкового параметра "redirect_uri".)',
+                    deviceTitle: 'Авторизація пристрою',
+                    deviceSub: 'Увійдіть, щоб підтвердити цей пристрій.',
+                    deviceDoneTitle: 'Пристрій авторизовано',
+                    deviceDoneSub: 'Пристрій успішно авторизовано. Тепер можна закрити це вікно.',
+                    deviceVerified: 'Пристрій підтверджено.',
+                    mfaTitle: 'Двофакторна автентифікація',
+                    mfaSub: 'Введіть 6-значний код із застосунку автентифікації.',
+                    serverError: 'Тимчасова помилка сервера. Якщо проблема не зникає, зверніться до адміністратора.',
+                    badCredentials: 'Неправильний логін або пароль. Спробуйте ще раз.',
+                    needOtp: 'Введіть одноразовий код.',
+                    sessionExpired: 'Сеанс завершився. Увійдіть ще раз.',
+                    needCredentials: 'Введіть електронну адресу та пароль.',
+                    needDeviceCode: 'Введіть код пристрою.'
+                }
+            };
+
+            // ui_locales of the authorize request (space-separated, first supported wins),
+            // then the browser languages; anything unknown falls back to English.
+            function pickLang() {
+                var wanted = (params.get('ui_locales') || '').split(/\s+/)
+                    .concat(navigator.languages || [navigator.language || '']);
+                for (var i = 0; i < wanted.length; i++) {
+                    var base = String(wanted[i] || '').toLowerCase().split(/[-_]/)[0];
+                    if (STRINGS[base]) return base;
+                }
+                return 'en';
+            }
+
+            var lang = pickLang();
+            var T = STRINGS[lang];
+            function t(key) { return T[key] || STRINGS.en[key] || key; }
+
+            function setTitle(key) {
+                setText($('title'), t(key));
+                document.title = t(key);
+            }
+
+            document.documentElement.lang = lang;
+            Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+                setText(el, t(el.getAttribute('data-i18n')));
+            });
+            Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-ph]'), function (el) {
+                el.placeholder = t(el.getAttribute('data-i18n-ph'));
+            });
+            document.title = t('signIn');
 
             function showError(msg) {
                 var a = $('alert');
@@ -326,10 +507,6 @@
 
             function clearAlert() { hide($('alert')); }
 
-            var url = new URL(window.location.href);
-            var params = url.searchParams;
-            var isDevice = /\/device(\/|$)/.test(url.pathname);
-
             // Collected OAuth params for the code flow
             var oauth = {
                 client_id: params.get('client_id') || '',
@@ -342,46 +519,14 @@
                 resource: params.getAll('resource')
             };
 
-            // This page is the OAuth authorization screen used by apps
-            if (!isDevice && !oauth.redirect_uri) {
-                hide($('login-form'));
-                setText($('title'), 'Sign in with an app');
-                setText($('subtitle'), 'This page is opened automatically by your mail, calendar or contacts app to authorize access to your account.');
-                showError('This sign-in page cannot be used directly. Please start the sign-in from your app instead. (The required "redirect_uri" parameter is missing.)');
-                return;
-            }
-
             // Prefill username from login_hint
             var loginHint = params.get('login_hint');
-            if (loginHint) $('username').value = loginHint;
-
-            // Device-flow specific UI
-            if (isDevice) {
-                setText($('title'), 'Authorize device');
-                setText($('subtitle'), 'Sign in to approve this device.');
-                show($('field-device-code'));
-                var prefillCode = params.get('code');
-                if (prefillCode) $('device-code').value = prefillCode;
-            }
-
-            var inMfa = false;
-            var lastCreds = null; // { account_name, account_secret } cached to resubmit with OTP
-
-            function enterMfaMode() {
-                inMfa = true;
-                hide($('field-username'));
-                hide($('field-password'));
-                if (isDevice) hide($('field-device-code'));
-                show($('field-otp'));
-                setText($('title'), 'Two-factor authentication');
-                setText($('subtitle'), 'Enter the 6-digit code from your authenticator app.');
-                clearAlert();
-                setTimeout(function () { $('otp').focus(); }, 0);
-            }
 
             (function loadCustomLogo() {
                 var wrap = $('logo-wrap');
                 function showDefault() { wrap.removeAttribute('data-loading'); }
+                // The OAuth page is served from the server's canonical host, so pass the tenant
+                // domain (derived from login_hint) explicitly instead of relying on the Host header.
                 var target = '/logo';
                 if (loginHint) {
                     var at = loginHint.lastIndexOf('@');
@@ -419,6 +564,54 @@
                     });
             })();
 
+            // This page is the OAuth authorization screen used by apps
+            if (!isDevice && !oauth.redirect_uri) {
+                hide($('login-form'));
+                setTitle('appTitle');
+                setText($('subtitle'), t('appSub'));
+                showError(t('appError'));
+                return;
+            }
+
+            if (loginHint) $('username').value = loginHint;
+
+            // Device-flow specific UI
+            if (isDevice) {
+                setTitle('deviceTitle');
+                setText($('subtitle'), t('deviceSub'));
+                show($('field-device-code'));
+                var prefillCode = params.get('code');
+                if (prefillCode) $('device-code').value = prefillCode;
+            }
+
+            var inMfa = false;
+            var lastCreds = null; // { account_name, account_secret } cached to resubmit with OTP
+
+            function enterMfaMode() {
+                inMfa = true;
+                hide($('field-username'));
+                hide($('field-password'));
+                if (isDevice) hide($('field-device-code'));
+                show($('field-otp'));
+                setTitle('mfaTitle');
+                setText($('subtitle'), t('mfaSub'));
+                setText($('submit-btn'), t('verify'));
+                clearAlert();
+                setTimeout(function () { $('otp').focus(); }, 0);
+            }
+
+            function leaveMfaMode() {
+                inMfa = false;
+                show($('field-username'));
+                show($('field-password'));
+                if (isDevice) show($('field-device-code'));
+                hide($('field-otp'));
+                $('otp').value = '';
+                setTitle(isDevice ? 'deviceTitle' : 'signIn');
+                setText($('subtitle'), t(isDevice ? 'deviceSub' : 'signInSub'));
+                setText($('submit-btn'), t('signIn'));
+            }
+
             function buildRequest(creds, otpValue) {
                 if (isDevice) {
                     var req = {
@@ -455,7 +648,7 @@
                     target = new URL(oauth.redirect_uri);
                 } catch (e) {
                     console.log('Invalid or missing redirect_uri:', oauth.redirect_uri, e);
-                    showError('Temporary server failure. If the problem persists, contact your administrator.');
+                    showError(t('serverError'));
                     return;
                 }
                 target.searchParams.set('code', clientCode);
@@ -467,47 +660,36 @@
             function handleResponse(resp) {
                 if (!resp || typeof resp !== 'object' || typeof resp.type !== 'string') {
                     console.log('Malformed login response:', resp);
-                    showError('Temporary server failure. If the problem persists, contact your administrator.');
+                    showError(t('serverError'));
                     return;
                 }
                 switch (resp.type) {
                     case 'authenticated':
                         if (typeof resp.client_code !== 'string') {
                             console.log('Missing client_code in response:', resp);
-                            showError('Temporary server failure. If the problem persists, contact your administrator.');
+                            showError(t('serverError'));
                             return;
                         }
                         performRedirect(resp.client_code, resp.iss);
                         return;
                     case 'verified':
                         hide($('login-form'));
-                        setText($('title'), 'Device authorized');
-                        setText($('subtitle'), 'You have successfully authorized this device. You may now close this window.');
+                        setTitle('deviceDoneTitle');
+                        setText($('subtitle'), t('deviceDoneSub'));
                         clearAlert();
-                        showSuccess('Device verified.');
+                        showSuccess(t('deviceVerified'));
                         return;
                     case 'mfaRequired':
                         enterMfaMode();
                         return;
                     case 'failure':
                         // Reset MFA state on failure so the user can retry credentials.
-                        if (inMfa) {
-                            inMfa = false;
-                            show($('field-username'));
-                            show($('field-password'));
-                            if (isDevice) show($('field-device-code'));
-                            hide($('field-otp'));
-                            $('otp').value = '';
-                            setText($('title'), isDevice ? 'Authorize device' : 'Sign in');
-                            setText($('subtitle'), isDevice
-                                ? 'Sign in to approve this device.'
-                                : 'Enter your credentials to continue');
-                        }
-                        showError('Invalid username or password. Please try again.');
+                        if (inMfa) leaveMfaMode();
+                        showError(t('badCredentials'));
                         return;
                     default:
                         console.log('Unknown login response type:', resp);
-                        showError('Temporary server failure. If the problem persists, contact your administrator.');
+                        showError(t('serverError'));
                 }
             }
 
@@ -518,14 +700,11 @@
                 var creds;
                 if (inMfa) {
                     var otp = ($('otp').value || '').trim();
-                    if (!otp) { showError('Please enter your one-time code.'); return; }
+                    if (!otp) { showError(t('needOtp')); return; }
                     if (!lastCreds) {
                         // Safety net: shouldn't happen.
-                        inMfa = false;
-                        show($('field-username'));
-                        show($('field-password'));
-                        hide($('field-otp'));
-                        showError('Session expired. Please sign in again.');
+                        leaveMfaMode();
+                        showError(t('sessionExpired'));
                         return;
                     }
                     creds = lastCreds;
@@ -537,13 +716,13 @@
                 var username = ($('username').value || '').trim();
                 var password = $('password').value || '';
                 if (!username || !password) {
-                    showError('Please enter your username and password.');
+                    showError(t('needCredentials'));
                     return;
                 }
                 if (isDevice) {
                     var devCode = ($('device-code').value || '').trim();
                     if (!devCode) {
-                        showError('Please enter the device code.');
+                        showError(t('needDeviceCode'));
                         return;
                     }
                 }
@@ -579,7 +758,7 @@
                     handleResponse(json);
                 }).catch(function (err) {
                     console.log('Login request failed:', err);
-                    showError('Temporary server failure. If the problem persists, contact your administrator.');
+                    showError(t('serverError'));
                 }).then(function () {
                     btn.disabled = false;
                 });
